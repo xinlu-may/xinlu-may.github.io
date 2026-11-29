@@ -23,6 +23,7 @@
   .q-card { background:#F7FAF3; border:1.5px solid #DDE8D5; border-radius:16px; padding:22px 18px; margin:16px 0; }
   .q-dim { color:#8C5A2B; font-size:14.5px; font-weight:bold; margin:0 0 8px; }
   .q-text { font-size:20px; line-height:1.7; color:#222; margin:0; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
   .opts { display:flex; flex-direction:row; justify-content:space-between; gap:4px; margin-top:22px; }
   .opt { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:6px 0; cursor:pointer; background:none; border:none; -webkit-tap-highlight-color:transparent; }
   .opt .dot { width:54px; height:54px; max-width:100%; aspect-ratio:1/1; border-radius:50%; border:2.5px solid #BFD3B7; background:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:bold; color:#2C5E3B; transition:.15s; }
@@ -70,6 +71,27 @@
     <p class="err" id="codeErr" style="display:none;"></p>
     <p class="note">尚未取得存取碼？請直接傳訊息給小幫手，我們會協助您。</p>
     <a href="https://line.me/R/ti/p/@431trrjk" target="_blank" rel="noopener" style="display:block; margin:12px auto 0; max-width:320px; text-align:center; background:#06C755; color:#fff; text-decoration:none; font-weight:bold; font-size:17px; padding:13px 20px; border-radius:30px;">💬 加入小幫手／傳訊息給小幫手</a>
+  </div>
+
+  <div class="screen" id="scIntro">
+    <h1>作答前，請先閱讀</h1>
+    <p class="sub">這份說明很短，請花一分鐘看完。</p>
+    <div style="text-align:left; background:#F7FAF5; border:1.5px solid #D8E4D0; border-radius:14px; padding:16px 18px; margin:14px 0; font-size:16.5px; line-height:1.95; color:#333;">
+      <p style="margin:0 0 8px;"><b>🏠 環境：</b>請找一個<b>不會被打擾</b>的空間，並建議在<b>精神狀態好</b>的時候作答。</p>
+      <p style="margin:0 0 8px;"><b>↩️ 作答方式：</b>作答中可以回到<b>上一題</b>修改。</p>
+      <p style="margin:0 0 8px;"><b>☝️ 只能作答一次：</b>全部題目<b>送出之後，結果就送出了，不能再進入題目</b>，也不能重做。</p>
+      <p style="margin:0 0 8px;"><b>⏳ 3 天內完成：</b>存取碼領取後 <b>3 天內</b>要用完，逾期失效。中途離開時，3 天內可用同一組存取碼回來，從上次進度繼續。</p>
+      <p style="margin:0;"><b>🌱 提醒：</b>本檢視是生活與幸福感的自我檢視，<b>不是心理測驗</b>，也不作任何心理或醫療診斷。</p>
+    </div>
+    <div style="text-align:left; background:#FFF8EC; border:1.5px dashed #E8B96A; border-radius:14px; padding:14px 18px; margin:14px 0; font-size:15.5px; line-height:1.9; color:#555;">
+      <p style="margin:0 0 6px; font-weight:bold; color:#8C5A2B;">整個流程</p>
+      <p style="margin:0;">① 繳費，取得存取碼 → ② 準備好時開始作答 → ③ 全部送出後，會收到<b>預約碼</b>寄到您的電子信箱 → ④ 到小幫手點「我要預約時段」，輸入預約碼，選擇一小時的回顧時段（實體或線上）。</p>
+    </div>
+    <label style="display:flex; align-items:flex-start; gap:10px; margin:16px 0 4px; font-size:16px; line-height:1.6; cursor:pointer;">
+      <input type="checkbox" id="introAck" style="width:22px; height:22px; margin-top:2px; flex:0 0 auto;" onchange="document.getElementById('introGo').disabled=!this.checked">
+      <span>我已閱讀並了解以上說明。</span>
+    </label>
+    <button class="btn btn-primary" id="introGo" disabled onclick="buildRoutingForm(); goScreen('sc1');">開始作答</button>
   </div>
 
   <div class="screen" id="sc1">
@@ -150,7 +172,7 @@ async function verifyCode(){
     if(error) throw error;
     if(!data){ showErr(err,'存取碼不存在，請確認後重新輸入'); return; }
     if(data.used){ showErr(err,'此存取碼已使用過。如需再次填寫請聯繫雪媚老師。'); return; }
-    if(new Date(data.expires_at) < new Date()){ showErr(err,'此存取碼已過期（效期一週），請聯繫雪媚老師。'); return; }
+    if(new Date(data.expires_at) < new Date()){ showErr(err,'此存取碼已過期（領取後 3 天內需完成），請聯繫小幫手。'); return; }
     S.code = code; S.note = data.note;
     if(data.set_no && data.progress){
       if(confirm('偵測到您先前未完成的作答，是否從上次進度繼續？\n（按「取消」則重新開始）')){
@@ -159,7 +181,7 @@ async function verifyCode(){
         await loadQuestions(); goScreen('sc2'); renderQ(); return;
       }
     }
-    buildRoutingForm(); goScreen('sc1');
+    goScreen('scIntro');
   }catch(e){ showErr(err,'連線失敗，請稍後再試'); }
 }
 
@@ -372,12 +394,12 @@ function randCode(){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(l
 async function genCode(){
   const note=document.getElementById('genNote').value.trim();
   const code=randCode();
-  const exp=new Date(Date.now()+7*864e5).toISOString();
+  const exp=new Date(Date.now()+3*864e5).toISOString();
   try{
     const { error } = await db.from('assessment_codes').insert([{ code, expires_at:exp, note }]);
     if(error) throw error;
     document.getElementById('genResult').innerHTML =
-      `<div class="code-box"><p style="margin:0 0 6px; color:#888;">存取碼（效期 7 天）</p><p class="code">${code}</p>${note?'<p style="margin:8px 0 0; color:#8C5A2B;">'+esc(note)+'</p>':''}</div><p class="note">請把這組存取碼發送給填答者。</p>`;
+      `<div class="code-box"><p style="margin:0 0 6px; color:#888;">存取碼（效期 3 天）</p><p class="code">${code}</p>${note?'<p style="margin:8px 0 0; color:#8C5A2B;">'+esc(note)+'</p>':''}</div><p class="note">請把這組存取碼發送給填答者。</p>`;
   }catch(e){ document.getElementById('genResult').innerHTML='<p class="err">產生失敗，請稍後再試</p>'; }
 }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
