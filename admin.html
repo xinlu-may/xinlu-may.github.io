@@ -536,6 +536,10 @@
           <span class="icon">⛺</span> 營隊報名
           <span class="badge" id="badge-camp">0</span>
         </button>
+        <button class="sidebar-item" onclick="showPage('reflections')">
+          <span class="icon">🌱</span> 讀書會心得
+          <span class="badge" id="badge-reflections">0</span>
+        </button>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">填答管理</div>
@@ -566,12 +570,14 @@ const SUPABASE_KEY = 'sb_publishable_vjWW-hsmNdYqjjqPmiWo2w_YQ4X6kP4';
 const ADMIN_HASH = 'e327c17c6a8d080a989e8885bb74f9ad8e1a400d522d29d57745d510e1b7cf04';
 let sb;
 let currentPage = 'home';
+let adminPw = '';
 
 // 密碼驗證
 async function doLogin() {
   const pw = document.getElementById('pwInput').value;
   const hash = await sha256(pw);
   if (hash === ADMIN_HASH) {
+    adminPw = pw;
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -612,6 +618,9 @@ async function loadBadges() {
     const el = document.getElementById('badge-' + t.id);
     if (el) el.textContent = count || 0;
   }
+  const r = await sb.rpc('admin_list_reflections', { pw: adminPw });
+  const rb = document.getElementById('badge-reflections');
+  if (rb) rb.textContent = (r.data || []).length;
 }
 
 // 頁面切換
@@ -649,6 +658,7 @@ function showPage(page) {
       { key: 'created_at', label: '完成時間', isDate: true },
     ]),
     codes: showCodes,
+    reflections: showReflections,
   };
 
   if (pages[page]) pages[page]();
@@ -944,6 +954,62 @@ async function addCode() {
   document.getElementById('newAnalysis').value = 'independent';
   document.getElementById('pairedWrap').style.display = 'none';
   setTimeout(() => { showPage('codes'); loadBadges(); }, 1200);
+}
+
+// 讀書會心得（要有後台密碼，資料庫才會給資料）
+let reflLesson = 0;
+function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function showReflections() {
+  const { data, error } = await sb.rpc('admin_list_reflections', { pw: adminPw });
+  const content = document.getElementById('contentArea');
+  if (error) {
+    content.innerHTML = `<div class="empty-state"><div class="empty-icon">❌</div>載入失敗：${escHtml(error.message)}</div>`;
+    return;
+  }
+  const all = data || [];
+  const rows = reflLesson ? all.filter(r => r.lesson === reflLesson) : all;
+  const names = [...new Set(all.map(r => r.real_name))];
+  const grid = names.map(n => `<tr><td>${escHtml(n)}</td>${[1,2,3,4,5,6].map(l => `<td style="text-align:center">${all.some(r => r.real_name === n && r.lesson === l) ? '✅' : '<span style="color:#ccc">—</span>'}</td>`).join('')}</tr>`).join('');
+  content.innerHTML = `
+    <div class="content-header">
+      <div class="content-title">🌱 父母大腦讀書會・上課心得</div>
+      <div class="content-sub">共 ${all.length} 篇・學員頁面：<a href="brain-reflections.html" target="_blank">brain-reflections.html</a></div>
+    </div>
+    <div class="table-card" style="margin-bottom:20px;">
+      <div class="table-toolbar">
+        <div class="table-toolbar-title">繳交情形（✅＝已交心得）</div>
+        <button class="refresh-btn" onclick="showPage('reflections')">🔄 重新整理</button>
+      </div>
+      ${names.length === 0 ? '<div class="empty-state"><div class="empty-icon">📭</div>目前尚無心得</div>' : `
+      <div style="overflow-x:auto;"><table class="data-table">
+        <thead><tr><th>姓名</th>${['12/28','1/4','1/11','1/18','1/25','2/1'].map((d,i) => `<th style="text-align:center">第${i+1}堂<br><small>${d}</small></th>`).join('')}</tr></thead>
+        <tbody>${grid}</tbody>
+      </table></div>`}
+    </div>
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div class="table-toolbar-title">心得內容</div>
+        <div>${['全部','第1堂','第2堂','第3堂','第4堂','第5堂','第6堂'].map((t,i) => `<button class="refresh-btn" style="margin-left:4px;${i === reflLesson ? 'background:#2C5E3B;color:#fff;' : ''}" onclick="reflLesson=${i};showReflections()">${t}</button>`).join('')}</div>
+      </div>
+      ${rows.length === 0 ? '<div class="empty-state"><div class="empty-icon">📭</div>這一堂還沒有心得</div>' : `
+      <div style="overflow-x:auto;"><table class="data-table">
+        <thead><tr><th>堂次</th><th>姓名／暱稱</th><th>心得</th><th>心得牆</th><th>時間</th></tr></thead>
+        <tbody>${rows.map(r => `
+          <tr style="${r.hidden ? 'opacity:.5;' : ''}">
+            <td style="white-space:nowrap">第 ${r.lesson} 堂</td>
+            <td style="white-space:nowrap">${escHtml(r.real_name)}<br><small style="color:#888">${escHtml(r.nickname)}</small></td>
+            <td style="white-space:pre-wrap; min-width:260px;">${escHtml(r.content)}</td>
+            <td style="white-space:nowrap">${!r.is_public ? '<span style="color:#888">學員不公開</span>' : r.hidden ? `已隱藏<br><button class="refresh-btn" onclick="setReflHidden(${r.id}, false)">恢復顯示</button>` : `公開中<br><button class="refresh-btn" onclick="setReflHidden(${r.id}, true)">隱藏</button>`}</td>
+            <td style="white-space:nowrap">${formatDate(r.created_at)}</td>
+          </tr>`).join('')}</tbody>
+      </table></div>`}
+    </div>`;
+}
+async function setReflHidden(id, hide) {
+  if (hide && !confirm('確定要把這篇心得從心得牆隱藏嗎？（資料會保留，之後可以恢復）')) return;
+  const { error } = await sb.rpc('admin_set_reflection_hidden', { pw: adminPw, rid: id, hide });
+  if (error) { alert('操作失敗：' + error.message); return; }
+  showReflections();
 }
 
 function formatDate(str) {
