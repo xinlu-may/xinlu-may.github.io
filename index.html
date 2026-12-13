@@ -84,6 +84,12 @@
         .news-stack { display:flex; flex-direction:column; gap:14px; }
         .news-stack .news-hot-course { flex:1 1 0; }
         .news-hot-pair .news-hot-course:last-child:nth-child(odd) { grid-column:1 / -1; }
+        .news-brain { background:#f7f6fb !important; color:#333 !important; border:2px solid #d9d4f0; box-shadow:0 4px 14px rgba(59,47,143,0.15) !important; font-family:'PingFang TC','Microsoft JhengHei',sans-serif !important; padding:22px 18px !important; }
+        .news-brain .nb-series { font-size:15px; letter-spacing:.25em; color:#3b2f8f; font-weight:bold; margin-bottom:6px; }
+        .news-brain .nb-title { font-size:clamp(22px,2.6vw,30px); color:#1d1950; font-weight:800; line-height:1.5; margin-bottom:8px; word-break:keep-all; }
+        .news-brain i { font-style:normal; white-space:nowrap; }
+        .news-brain .nb-desc { font-size:18px; color:#666; margin-bottom:6px; }
+        .news-brain .nb-time { font-size:15px; color:#3b2f8f; margin-bottom:12px; }
         @media (max-width: 640px) { .news-hot-pair { grid-template-columns: 1fr; } }
         .news-btn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         .news-btn-card { position: relative; height: 150px; border-radius: 16px; background-size: cover; background-position: center; overflow: hidden; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: transform 0.2s; border: 2px solid #ffffff; }
@@ -375,11 +381,11 @@
                     <span class="news-hot-go">👉 看講座介紹與報名</span>
                 </a>
                 <div class="news-stack">
-                    <a href="brain-parents.html" class="news-hot-course">
-                        <span class="news-hot-tag">🧠 新開課・AI 時代父母必修課</span>
-                        <span class="news-hot-title">帶孩子認識大腦裡的六位隊友</span>
-                        <span class="news-hot-sub">AI 時代最強的競爭力，是一顆高效能的人腦</span>
-                        <span class="news-hot-sub">12/28（一）開課・每週一晚上 7–9 點・線上 6 次・NT$3,000</span>
+                    <a href="brain-parents.html" class="news-hot-course news-brain">
+                        <span class="nb-series"><i>AI 時代父母必修課</i>・<i>親子讀書會</i></span>
+                        <span class="nb-title"><i>AI 時代最強的競爭力，</i><br><i>是一顆高效能的人腦。</i></span>
+                        <span class="nb-desc">帶孩子認識大腦裡的六位隊友</span>
+                        <span class="nb-time"><i>12/28（一）開課</i>・<i>每週一晚上 7–9 點</i><br><i>線上 6 次・NT$3,000</i></span>
                         <span class="news-hot-go">👉 看讀書會介紹與報名</span>
                     </a>
                     <a href="#" class="news-hot-course" onclick="goToServiceTab('assess'); return false;">
