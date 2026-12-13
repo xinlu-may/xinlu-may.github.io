@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>父母大腦讀書會｜上課心得分享</title>
+<style>
+:root{--bg:#F7F6FB;--card:#fff;--ink:#2B2B3A;--muted:#6B6B80;--line:#E4E1EE;--accent:#2C5E3B;--accent-soft:#E7F1EA;--warm:#E07B39;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75;font-size:17px}
+header{background:linear-gradient(135deg,#2C5E3B,#4E8A63);color:#fff;padding:26px 16px 22px}
+header .wrap,main{max-width:720px;margin:0 auto}
+.tag{display:inline-block;border:1px solid #CFE8D6;border-radius:999px;padding:1px 12px;font-size:13px}
+h1{font-size:26px;margin:10px 0 4px}
+header p{margin:4px 0 0;font-size:15px;opacity:.92}
+main{padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--accent)}
+label.f{display:block;font-weight:bold;margin:14px 0 6px}
+label.f small{display:block;font-weight:normal;color:var(--muted);font-size:14px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:190px;resize:vertical}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lessons label{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:15px;cursor:pointer;line-height:1.35}
+.lessons label small{display:block;color:var(--muted);font-size:12px}
+.lessons input{position:absolute;opacity:0;pointer-events:none}
+.lessons label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.lessons label:has(input:checked) small{color:#E7F1EA}
+.mic{display:flex;align-items:center;gap:10px;margin:8px 0}
+button{font:inherit;border:none;border-radius:12px;padding:12px 18px;cursor:pointer}
+#micBtn{background:var(--accent-soft);color:var(--accent);font-weight:bold}
+#micBtn.on{background:#D9534F;color:#fff}
+.count{text-align:right;font-size:14px;color:var(--muted)}
+.count.ok{color:var(--accent);font-weight:bold}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:15px}
+.check input{margin-top:6px;width:18px;height:18px}
+.primary{background:var(--warm);color:#fff;font-weight:bold;width:100%;font-size:19px;margin-top:16px}
+.primary:disabled{opacity:.5}
+.note{font-size:14px;color:var(--muted)}
+#status{margin-top:10px;color:var(--warm);font-weight:bold}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.filter button{padding:6px 12px;font-size:14px;background:var(--accent-soft);color:var(--accent)}
+.filter button.on{background:var(--accent);color:#fff}
+.post{border-top:1px solid var(--line);padding:12px 0}
+.post .meta{font-size:14px;color:var(--muted)}
+.post .meta b{color:var(--ink)}
+.post .txt{white-space:pre-wrap;margin-top:4px}
+footer{max-width:720px;margin:10px auto 30px;padding:0 16px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">心路新路｜父母大腦讀書會</span>
+  <h1>上課心得分享</h1>
+  <p>每堂課上完，用手機說一說、寫一寫，100 字以上就可以。<br>你的心得，也會陪伴其他一起努力的爸爸媽媽。</p>
+</div></header>
+
+<main>
+<section class="card" id="formCard">
+  <h2>寫下這堂課的心得</h2>
+  <form id="f" novalidate>
+    <label class="f">第幾堂課</label>
+    <div class="lessons" id="lessons"></div>
+
+    <label class="f" for="realName">真實姓名 <small>只有雪媚老師看得到，用來確認出席</small></label>
+    <input type="text" id="realName" maxlength="30" autocomplete="name">
+
+    <label class="f" for="nick">公開暱稱 <small>顯示在下方心得牆，例如：小宇媽媽</small></label>
+    <input type="text" id="nick" maxlength="20">
+
+    <label class="f" for="content">我的心得</label>
+    <div class="mic" id="micRow">
+      <button type="button" id="micBtn">🎤 按我開始說話</button>
+      <span class="note" id="micHint">說完再按一次停止</span>
+    </div>
+    <textarea id="content" placeholder="這堂課讓我印象最深的是……&#10;我想在生活中試試看……"></textarea>
+    <div class="count" id="count">目前 0 字，還差 100 字</div>
+    <p class="note">也可以按手機鍵盤上的 🎤，用說的輸入。<br>請不要寫孩子全名、學校等個人資料。</p>
+
+    <label class="check"><input type="checkbox" id="pub" checked>
+      <span>我同意把心得放在心得牆，<br>只顯示暱稱，和其他家長一起分享。<br><span class="note">不勾選的話，心得只有雪媚老師看得到。</span></span></label>
+
+    <button class="primary" id="send" type="submit">送出心得</button>
+    <div id="status" role="status"></div>
+  </form>
+</section>
+
+<section class="card" id="thanks" hidden>
+  <h2>謝謝你的分享！</h2>
+  <p>心得已經送出了。下一堂課見 🌱</p>
+  <button type="button" class="primary" id="again">再寫一篇</button>
+</section>
+
+<section class="card">
+  <h2>大家的心得</h2>
+  <div class="filter" id="filter"></div>
+  <div id="wall"><p class="note">載入中……</p></div>
+</section>
+</main>
+
+<footer>心路新路有限公司｜雪媚老師｜官方 LINE：@431trrjk<br>本讀書會為生命成長與教育課程，非心理諮商或心理治療，亦不進行疾病診斷。</footer>
+
+<script>
+const SUPABASE_URL = 'https://iqxzsflawxzvniycmaub.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_vjWW-hsmNdYqjjqPmiWo2w_YQ4X6kP4';
+const COURSE = 'brain-parents-202612';
+const DATES = ['12/28','1/4','1/11','1/18','1/25','2/1'];
+const H = {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};
+const $ = id => document.getElementById(id);
+
+$('lessons').innerHTML = DATES.map((d,i)=>`<label><input type="radio" name="lesson" value="${i+1}">第 ${i+1} 堂<small>${d}</small></label>`).join('');
+
+// 字數（中文一字算一字，空白不算）
+const content = $('content');
+function len(){ return content.value.replace(/\s/g,'').length; }
+function updateCount(){
+  const n = len(), c = $('count');
+  c.textContent = n >= 100 ? `目前 ${n} 字 ✓ 已達 100 字` : `目前 ${n} 字，還差 ${100-n} 字`;
+  c.classList.toggle('ok', n >= 100);
+}
+content.addEventListener('input', updateCount);
+
+// 語音輸入
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, base = '';
+if (!SR) { $('micRow').hidden = true; }
+else {
+  rec = new SR(); rec.lang = 'zh-TW'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let fin = '', tmp = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) fin += t; else tmp += t;
+    }
+    if (fin) base += fin;
+    content.value = base + tmp; updateCount();
+  };
+  rec.onend = () => { if (listening) { try { rec.start(); } catch(_){} } else setMic(false); };
+  rec.onerror = e => { if (e.error === 'not-allowed') { $('micHint').textContent = '請允許使用麥克風，或改用鍵盤上的麥克風鍵'; listening = false; setMic(false); } };
+  $('micBtn').onclick = () => {
+    if (listening) { listening = false; rec.stop(); setMic(false); }
+    else { base = content.value ? content.value.replace(/\s*$/,'') + (content.value.trim() ? '\n' : '') : ''; listening = true; try { rec.start(); } catch(_){} setMic(true); }
+  };
+}
+function setMic(on){ $('micBtn').classList.toggle('on', on); $('micBtn').textContent = on ? '⏹ 說完了，按我停止' : '🎤 按我開始說話'; $('micHint').textContent = on ? '正在聽……請慢慢說' : '說完再按一次停止'; }
+
+// 送出
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (listening) { listening = false; rec.stop(); }
+  const lesson = document.querySelector('input[name=lesson]:checked');
+  const real = $('realName').value.trim(), nick = $('nick').value.trim(), txt = content.value.trim();
+  const st = $('status');
+  if (!lesson) return st.textContent = '請選擇第幾堂課';
+  if (!real) return st.textContent = '請填寫真實姓名';
+  if (!nick) return st.textContent = '請填寫公開暱稱';
+  if (len() < 100) return st.textContent = `心得還差 ${100-len()} 字喔`;
+  st.textContent = '送出中……'; $('send').disabled = true;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/course_reflections`, {method:'POST', headers:{...H,'Prefer':'return=minimal'},
+      body: JSON.stringify({course:COURSE, lesson:+lesson.value, real_name:real, nickname:nick, content:txt.slice(0,3000), is_public:$('pub').checked})});
+    if (!r.ok) throw new Error(await r.text());
+    localStorage.setItem('brNick', nick); localStorage.setItem('brName', real);
+    $('formCard').hidden = true; $('thanks').hidden = false; st.textContent = '';
+    window.scrollTo({top:0, behavior:'smooth'}); loadWall();
+  } catch (err) {
+    st.textContent = '送出沒有成功，請稍後再試，或把心得複製下來傳到官方 LINE @431trrjk。';
+    console.error(err);
+  } finally { $('send').disabled = false; }
+});
+$('again').onclick = () => { content.value = ''; updateCount(); $('thanks').hidden = true; $('formCard').hidden = false; };
+$('nick').value = localStorage.getItem('brNick') || '';
+$('realName').value = localStorage.getItem('brName') || '';
+
+// 心得牆
+let all = [], cur = 0;
+function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function render(){
+  $('filter').innerHTML = ['全部',...DATES.map((d,i)=>`第${i+1}堂`)].map((t,i)=>`<button type="button" class="${i===cur?'on':''}" data-i="${i}">${t}</button>`).join('');
+  $('filter').querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+  const list = cur ? all.filter(p => p.lesson === cur) : all;
+  $('wall').innerHTML = list.length ? list.map(p => `<div class="post"><div class="meta"><b>${esc(p.nickname)}</b>｜第 ${p.lesson} 堂｜${new Date(p.created_at).toLocaleDateString('zh-TW')}</div><div class="txt">${esc(p.content)}</div></div>`).join('')
+    : '<p class="note">還沒有心得，歡迎成為第一位分享的人 🌱</p>';
+}
+async function loadWall(){
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/course_reflections_public?course=eq.${COURSE}&order=created_at.desc&limit=300`, {headers:H});
+    if (!r.ok) throw 0; all = await r.json(); render();
+  } catch(_) { $('wall').innerHTML = '<p class="note">心得牆暫時無法顯示，請稍後再看。</p>'; }
+}
+updateCount(); loadWall();
+</script>
+</body>
+</html>
