@@ -59,6 +59,17 @@
         .bank { background: #F4F1EC; border-radius: 10px; padding: 16px 18px; font-size: 18px; }
         .event-btn { display: inline-block; padding: 14px 32px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 20px; background: #3b2f8f; color: white; }
         .btn-line { background: #06C755; margin-left: 10px; }
+        .btn-reflect { background: #2C5E3B; margin-left: 10px; }
+        @media (max-width: 640px) { .btn-reflect { margin: 12px 0 0; } }
+        .reflect { max-width: 900px; margin: 0 auto 28px; background: #fff; border: 3px solid #2C5E3B; border-radius: 16px; padding: 22px 16px; text-align: center; scroll-margin-top: 90px; }
+        .reflect h2 { color: #2C5E3B; font-size: 28px; margin-bottom: 4px; }
+        .reflect p { font-size: 18px; color: #444; margin-bottom: 14px; }
+        .reflect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .reflect-grid a { display: block; color: #fff; text-decoration: none; border-radius: 12px; padding: 12px 4px; line-height: 1.5; word-break: keep-all; }
+        .reflect-grid a:hover { filter: brightness(1.1); }
+        .reflect-grid small { display: block; font-size: 15px; }
+        .reflect-grid b { display: block; font-size: 20px; }
+        @media (max-width: 560px) { .reflect-grid { grid-template-columns: repeat(2, 1fr); } .reflect-grid b { font-size: 18px; } }
         .cta { text-align: center; margin: 10px 0 30px; }
         @media (max-width: 480px) { .btn-line { margin: 12px 0 0; } }
         .note { font-size: 15px; color: #888; }
@@ -83,6 +94,20 @@
         <div class="cta">
             <a href="https://forms.gle/i9Rys5kJA3ssAZhbA" class="event-btn" target="_blank" rel="noopener">立即報名 →</a>
             <a href="https://line.me/R/ti/p/@431trrjk" class="event-btn btn-line" target="_blank" rel="noopener">LINE 詢問</a>
+            <a href="#reflect" class="event-btn btn-reflect">📝 寫上課心得</a>
+        </div>
+
+        <div class="reflect" id="reflect">
+            <h2>📝 寫下這堂課的心得</h2>
+            <p>上完課，點你那一堂。用說的或打字都可以，100 字以上。</p>
+            <div class="reflect-grid">
+                <a href="brain-reflections.html?lesson=1" style="background:#d9641c"><small>第 1 堂・12/28</small><b>多巴胺</b><small>動力與愉悅</small></a>
+                <a href="brain-reflections.html?lesson=2" style="background:#d63a75"><small>第 2 堂・1/4</small><b>催產素</b><small>連結與信任</small></a>
+                <a href="brain-reflections.html?lesson=3" style="background:#a87500"><small>第 3 堂・1/11</small><b>血清素</b><small>滿足感與好心情</small></a>
+                <a href="brain-reflections.html?lesson=4" style="background:#2569c4"><small>第 4 堂・1/18</small><b>皮質醇</b><small>舒緩壓力・<wbr>調控壓力</small></a>
+                <a href="brain-reflections.html?lesson=5" style="background:#2f8540"><small>第 5 堂・1/25</small><b>腦內啡<wbr>與睪固酮</b><small>歡喜與自信</small></a>
+                <a href="brain-reflections.html?lesson=6" style="background:#5b2a9d"><small>第 6 堂・2/1</small><b>天使特調<wbr>與新生活</b><small>把學到的<wbr>用在生活裡</small></a>
+            </div>
         </div>
 
         <div class="gift" style="max-width:900px;margin:0 auto 28px;font-size:20px;line-height:1.8;text-align:center;word-break:keep-all;overflow-wrap:anywhere;">🌱 <b>12/28（一）晚上 7:00–9:00，可以先報名一堂試上</b><br>一堂試上方案 NT$500，<wbr>決定繼續上，補繳 2,500 元。<br>請先<a href="https://forms.gle/i9Rys5kJA3ssAZhbA" target="_blank" rel="noopener" style="color:#3b2f8f;font-weight:bold;">填寫報名表單</a>留名額，<wbr>之後再匯款也可以。</div>
